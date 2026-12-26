@@ -1,0 +1,53 @@
+name: Gerar IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Usar o Xcode mais recente
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+      - name: Criar o projeto
+        working-directory: Cairn
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Compilar sem assinatura
+        working-directory: Cairn
+        run: |
+          set -o pipefail
+          xcodebuild build -project Cairn.xcodeproj -scheme Cairn -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath ../build -clonedSourcePackagesDirPath ../spm \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" \
+            | tee ../xcodebuild.log | grep -E "error:|BUILD" || { grep -E "error" ../xcodebuild.log | tail -40; exit 1; }
+      - name: Empacotar o .ipa
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Cairn.app Payload/
+          chmod -R u+w Payload
+          zip -qry TrailNav.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TrailNav-ipa
+          path: TrailNav.ipa
+      - name: Publicar o link para baixar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ultima-versao -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create ultima-versao TrailNav.ipa -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" -t "TrailNav" -n "IPA sem assinatura. Instalar pelo Sideloadly."
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: log-de-erro
+          path: xcodebuild.log

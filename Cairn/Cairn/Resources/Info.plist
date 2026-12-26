@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>TrailNav</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>spotify</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>com.adwaiy.guerrilladash.spotify</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>guerrilladash</string>
+			</array>
+		</dict>
+	</array>
+	<key>SpotifyClientID</key>
+	<string></string>
+	<key>SpotifyRedirectURL</key>
+	<string>guerrilladash://callback</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>O TrailNav envia o mapa para o painel da moto pelo Wi-Fi dela.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>O TrailNav mostra no painel a música que está tocando.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>O TrailNav continua navegando no painel com a tela do celular apagada.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>O TrailNav usa sua localização para navegar.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>O TrailNav deixa você escolher fotos para exibir no painel.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>audio</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+</dict>
+</plist>
