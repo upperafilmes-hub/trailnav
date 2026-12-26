@@ -1,6 +1,6 @@
 # TrailNav (iPhone + painel Tripper Dash)
 
-Ainda não foi compilado nem testado na moto. Baseado em código aberto (ver Cairn/NOTICE).
+Compila no GitHub. Ainda não foi testado na moto. Baseado em código aberto (ver Cairn/NOTICE).
 Sem vínculo com a Royal Enfield.
 
 ## Gerar o .ipa (GitHub, de graça em repositório público)
